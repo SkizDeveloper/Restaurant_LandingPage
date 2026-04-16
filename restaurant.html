@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Restaurant</title>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #ff8c42;
+  --text: #1f2937;
+  --surface: #ffffff;
+  --surface-soft: #f5f5f5;
+  --border: #d1d5db;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+body {
+  background: linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+nav {
+  position:fixed;
+  width:100%;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(209,213,219,0.6);
+}
+
+nav h2 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+}
+
+nav ul {
+  display:flex;
+  gap:24px;
+  list-style:none;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration:none;
+  font-weight: 600;
+}
+
+header {
+  min-height: 92vh;
+  padding: 0 40px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.75)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+}
+
+header .hero {
+  max-width: 700px;
+  padding: 80px 0;
+}
+
+header h1 {
+  font-size: 3.5rem;
+  line-height: 1.02;
+}
+
+header p {
+  margin-top: 18px;
+  font-size: 1.15rem;
+  color: #475569;
+  max-width: 560px;
+}
+
+.btn {
+  margin-top: 26px;
+  padding: 14px 30px;
+  background: var(--primary);
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 18px 30px rgba(255,140,66,0.18);
+}
+
+section {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  text-align:center;
+  margin-bottom: 36px;
+  font-size: 2.4rem;
+}
+
+.menu-filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.menu-filters button {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  cursor:pointer;
+  transition: 0.2s;
+}
+
+.menu-filters button:hover {
+  background: var(--primary);
+  color:#fff;
+  border-color: transparent;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+
+.card {
+  background: var(--surface);
+  padding:24px;
+  border-radius:18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 24px 60px rgba(15,23,42,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow: 0 32px 70px rgba(15,23,42,0.09);
+}
+
+.card h3 {
+  margin-bottom: 14px;
+}
+
+.card p {
+  color: #475569;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:18px;
+}
+
+.gallery img {
+  width:100%;
+  border-radius:20px;
+  object-fit:cover;
+  min-height:240px;
+}
+
+.booking-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+form {
+  display:grid;
+  gap:16px;
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 20px;
+  border:1px solid #e5e7eb;
+}
+
+input, select, button {
+  padding:14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  font-size:1rem;
+}
+
+button { background: var(--primary); color:#fff; border:none; }
+
+.dashboard {
+  background: var(--surface-soft);
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.dashboard h3 {
+  margin-bottom: 18px;
+}
+
+#bookingList li {
+  margin-bottom: 12px;
+  color: #334155;
+}
+
+footer {
+  text-align:center;
+  padding: 26px 20px;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+@media(max-width:1024px) {
+  nav { padding: 18px 24px; }
+  header { padding: 0 24px; }
+}
+
+@media(max-width:768px){
+  .booking-grid { grid-template-columns:1fr; }
+  header h1 { font-size: 2.6rem; }
+  section { padding: 80px 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Premier Restaurant</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Reservations</a></li>
+  </ul>
+</nav>
+
+<header id="home">
+  <div class="hero">
+    <h1 data-aos="fade-up">Exceptional Taste, Premier Service</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Enjoy the finest cuisine in an elegant, professional atmosphere. Our restaurant is the top choice for guests seeking outstanding flavor and a premium dining experience.</p>
+    <button class="btn" onclick="scrollToSection('booking')">Reserve a Table</button>
+  </div>
+</header>
+
+<section id="menu">
+  <h2 data-aos="fade-up">Signature Menu</h2>
+
+  <div class="menu-filters">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('food')">Food</button>
+    <button onclick="filterMenu('drink')">Drinks</button>
+  </div>
+
+  <div class="menu" id="menuContainer"></div>
+</section>
+
+<section id="gallery">
+  <h2 data-aos="fade-up">Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1555992336-03a23c6c1b5c" data-aos="zoom-in">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" data-aos="zoom-in">
+    <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468" data-aos="zoom-in">
+  </div>
+</section>
+
+<section id="booking">
+  <h2 data-aos="fade-up">Reservation System</h2>
+
+  <div class="booking-grid">
+    <form onsubmit="bookTable(event)" data-aos="fade-right">
+      <input id="name" placeholder="Name" required>
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+      <select id="guests">
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+      </select>
+      <button type="submit">Confirm</button>
+    </form>
+
+    <div class="dashboard" data-aos="fade-left">
+      <h3>Booking List</h3>
+      <ul id="bookingList"></ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Premier Restaurant</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init();
+
+const menuData = [
+  {name:'Steak', price:25, type:'food'},
+  {name:'Burger', price:15, type:'food'},
+  {name:'Pasta', price:18, type:'food'},
+  {name:'Wine', price:12, type:'drink'},
+  {name:'Coffee', price:5, type:'drink'}
+];
+
+function renderMenu(filter='all'){
+  const container = document.getElementById('menuContainer');
+  container.innerHTML='';
+
+  menuData
+    .filter(item => filter==='all' || item.type===filter)
+    .forEach(item => {
+      container.innerHTML += `
+        <div class="card" data-aos="fade-up">
+          <h3>${item.name}</h3>
+          <p>$${item.price}</p>
+        </div>`;
+    });
+}
+
+function filterMenu(type){ renderMenu(type); }
+
+renderMenu();
+
+function bookTable(e){
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+  const guests = document.getElementById('guests').value;
+
+  const list = document.getElementById('bookingList');
+  const li = document.createElement('li');
+  li.textContent = `${name} - ${date} ${time} (${guests})`;
+  list.appendChild(li);
+
+  localStorage.setItem('bookings', list.innerHTML);
+}
+
+window.onload = () => {
+  const saved = localStorage.getItem('bookings');
+  if(saved) document.getElementById('bookingList').innerHTML = saved;
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
